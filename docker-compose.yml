@@ -1,0 +1,17 @@
+services:
+  reacher:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      - RUST_LOG=${RUST_LOG}
+      - RUST_BACKTRACE=full
+      - RCH__HEADER_SECRET=${RCH__HEADER_SECRET}
+      - RCH__HELLO_NAME=${RCH__HELLO_NAME}
+      - RCH__FROM_EMAIL=${RCH__FROM_EMAIL}
+    networks:
+      - dokploy-network
+networks:
+  dokploy-network:
+    external: true
